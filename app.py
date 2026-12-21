@@ -19,7 +19,7 @@ logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("kaneki")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
-APP_URL = os.getenv("APP_URL", "").strip().rstrip("/")
+APP_URL = (os.getenv("APP_URL", "").strip().rstrip("/") or (f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip()}" if os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip() else ""))
 OWNER_IDS = [8526756128, 5982037496]
 
 dp = Dispatcher()
@@ -38,8 +38,7 @@ SHORT_REPLIES = [
 assert all(len(reply) <= 50 for reply in SHORT_REPLIES)
 
 def main_keyboard():
-    rows = [[KeyboardButton(text="🎮 Открыть казино")],
-            [KeyboardButton(text="Позвать Даньку")]]
+    rows = [[KeyboardButton(text="🎮 Открыть казино")]]
     if APP_URL:
         rows[0][0].web_app = WebAppInfo(url=APP_URL)
     return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True)
@@ -76,17 +75,6 @@ async def open_app_button(message: Message):
         await message.answer("Нажми, чтобы открыть казино:", reply_markup=markup)
     else:
         await message.answer("Мини-приложение ещё настраивается.")
-
-@dp.message(F.text == "Позвать Даньку")
-async def call_danka(message: Message):
-    user = message.from_user
-    label = f"@{user.username}" if user and user.username else (user.full_name if user else "Пользователь")
-    for owner_id in OWNER_IDS:
-        try:
-            await bot.send_message(owner_id, f"🔔 Позвали Даньку: {label} (ID {user.id if user else '—'})")
-        except Exception:
-            log.info("Could not notify owner %s", owner_id)
-    await message.answer("Позвал. Жди ответа.")
 
 @dp.message()
 async def short_reply(message: Message):
