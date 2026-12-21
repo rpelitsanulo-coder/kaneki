@@ -674,6 +674,23 @@ body:has(#topupSheet.on) .nav{display:none}
 #sc-cases .strip>span,#sc-upgrade .strip>span{padding-right:13px}
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style id="kaneki-polish-v1">
+:root{--bg:#08080b;--bg2:#101015;--bg3:#17171f;--bg4:#20202a;--red:#f32642;--red2:#c91430;--red-deep:#650d1c;--red-glow:rgba(243,38,66,.28);--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.13)}
+body{background:radial-gradient(ellipse at 50% -12%,rgba(243,38,66,.13),transparent 42%),var(--bg)}
+#bgfx{background:radial-gradient(ellipse at 12% 18%,rgba(243,38,66,.075),transparent 34%),radial-gradient(ellipse at 90% 75%,rgba(115,16,37,.10),transparent 38%)}
+.gcard,.case,.gift,.upcard,.cow-card{border-color:rgba(255,255,255,.09)}
+.gcard{background:linear-gradient(145deg,rgba(31,31,41,.98),rgba(14,14,19,.98));box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)}
+.gcard:active,.topup:active,button:active{transform:scale(.985)}
+.gcard .art{filter:drop-shadow(0 8px 14px rgba(0,0,0,.32))}
+button.topup,#confirmDemo,.play,.mainbtn{box-shadow:0 8px 24px rgba(243,38,66,.18)}
+.sheet{backdrop-filter:blur(18px)}
+.shead{background:linear-gradient(180deg,rgba(24,24,32,.98),rgba(15,15,21,.96));border-bottom:1px solid var(--line)}
+.atabs button.on,[data-pay][aria-pressed=true]{background:linear-gradient(135deg,rgba(243,38,66,.22),rgba(120,12,35,.16));border-color:rgba(243,38,66,.42)}
+input,select{background:#101016;border:1px solid rgba(255,255,255,.11);border-radius:12px;color:var(--white)}
+input:focus{outline:none;border-color:rgba(243,38,66,.7);box-shadow:0 0 0 3px rgba(243,38,66,.12)}
+.note{color:#a7a7b4}
+</style>
 </head>
 <body>
 <div id="bgfx"></div>
@@ -883,6 +900,10 @@ body:has(#topupSheet.on) .nav{display:none}
       <div class="apane on" id="ap-pay">
         <div class="pick-ttl"><span>Способы оплаты</span><div class="line"></div></div>
         <div id="payToggles"></div>
+        <div class="pick-ttl"><span>TON-кошелёк</span><div class="line"></div></div>
+        <div class="afield"><label for="admTonAddress">Публичный TON-адрес для приёма платежей</label><input id="admTonAddress" type="text" inputmode="text" autocomplete="off" placeholder="Введите публичный TON-адрес"></div>
+        <button class="topup" id="saveTonAddress" type="button" style="width:100%;margin:8px 0 14px">Сохранить TON-адрес</button>
+        <p class="note" id="tonAddressStatus">Адрес хранится в базе KANEKI. Seed-фразу и приватный ключ сюда не вводить.</p>
         <div class="pick-ttl"><span>Настройки</span><div class="line"></div></div>
         <div class="afield"><label>Мин. депозит, ⭐</label><input id="admMin" type="number" value="50"></div>
         <div class="afield"><label>Демокурс 1 TON в звёздах</label><input id="admTon" type="number" value="400"></div>
@@ -1483,7 +1504,9 @@ $("adminClose").onclick=function(){$("adminSheet").classList.remove("on");};
 document.querySelectorAll(".atabs button").forEach(function(b){b.onclick=function(){
   document.querySelectorAll(".atabs button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
   document.querySelectorAll(".apane").forEach(function(p){p.classList.remove("on");});$("ap-"+b.getAttribute("data-ap")).classList.add("on");haptic("sel");};});
-function openAdmin(){renderAdmin();$("adminSheet").classList.add("on");}
+async function loadTonAddress(){var input=$("admTonAddress"),status=$("tonAddressStatus");if(!input)return;status.textContent="Загрузка настроек…";try{var r=await fetch("/api/admin/ton-wallet",{headers:{"X-Telegram-Init-Data":telegramInitData()}});var d=await r.json();if(!r.ok)throw new Error(d.detail||"Не удалось загрузить");input.value=d.address||"";status.textContent=d.address?"TON-адрес сохранён в базе.":"TON-адрес ещё не задан.";}catch(e){status.textContent=e.message||"Откройте Mini App через Telegram под аккаунтом администратора.";}}
+$("saveTonAddress").onclick=async function(){var input=$("admTonAddress"),status=$("tonAddressStatus"),address=input.value.trim();if(!address){status.textContent="Введите публичный TON-адрес.";return;}this.disabled=true;status.textContent="Сохранение…";try{var r=await fetch("/api/admin/ton-wallet",{method:"POST",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":telegramInitData()},body:JSON.stringify({address:address})});var d=await r.json();if(!r.ok)throw new Error(d.detail||"Не удалось сохранить");status.textContent="TON-адрес сохранён.";}catch(e){status.textContent=e.message||"Ошибка сохранения.";}finally{this.disabled=false;}};
+function openAdmin(){renderAdmin();loadTonAddress();$("adminSheet").classList.add("on");}
 function renderAdmin(){
   // payment toggles
   var labels={ton:"Крипта TON",stars:"Telegram Stars"},h="";
