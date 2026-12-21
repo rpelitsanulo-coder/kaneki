@@ -803,6 +803,48 @@ button:active{filter:brightness(1.12)}
 .nav{background:rgba(14,15,19,.96);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px)}.nav button.on{color:#f2ce6b;background:rgba(242,206,107,.09)}.nav button.on .ni{color:#f2ce6b}
 @media(max-width:370px){.home-hero{padding:17px 14px}.hero-copy h1{font-size:24px}.hero-gift{font-size:65px}.games{gap:8px}.gcard{padding:13px 10px}.gcard h3{font-size:17px}}
 
+
+/* KANEKI x RubUP-inspired premium skin — layout and game logic preserved */
+:root{
+ --bg:#090a0e;--bg2:#11131a;--bg3:#191c25;--bg4:#242834;
+ --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
+ --red:#f5b82e;--red2:#d99212;--red-deep:#6f4809;--red-glow:rgba(245,184,46,.32);
+ --white:#f5f6fa;--silver:#c7cad4;--muted:#858b9b;--muted2:#5d6474;
+ --gold:#ffd45a;
+}
+#bgfx{
+ background:radial-gradient(900px 500px at 50% -8%,rgba(245,184,46,.13),transparent 60%),
+ radial-gradient(700px 700px at 110% 15%,rgba(130,92,22,.13),transparent 55%),
+ radial-gradient(600px 600px at -10% 85%,rgba(245,184,46,.055),transparent 60%),var(--bg)
+}
+.logo .eye{background:radial-gradient(circle at 50% 50%,#000 0 23%,#f5b82e 24% 46%,#302006 47% 100%);box-shadow:0 0 10px var(--red-glow),inset 0 0 6px #000}
+.logo i{color:#f5b82e}
+.top{background:linear-gradient(180deg,rgba(9,10,14,.98),rgba(9,10,14,.78) 70%,transparent)}
+.bal{background:linear-gradient(145deg,#1c2029,#11131a);border-color:rgba(255,212,90,.17)}
+.topup,.case .pr,.btn.keep,.bigbtn,.diffrow button.on{
+ background:linear-gradient(180deg,#f8c84b,#d99a1d);color:#17130a;
+ box-shadow:0 4px 16px rgba(245,184,46,.24)
+}
+.gcard{border-radius:18px;background-color:#151821;border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.18)}
+.g-case{background:linear-gradient(135deg,#30230d,#14130f)}
+.g-case:after{background:radial-gradient(400px 160px at 85% 10%,rgba(245,184,46,.34),transparent 60%)}
+.g-up{background:linear-gradient(135deg,#20202b,#10121a)}
+.g-up:after{background:radial-gradient(400px 160px at 85% 10%,rgba(120,135,180,.28),transparent 60%)}
+.g-cow{background:linear-gradient(135deg,#18251d,#101713)}
+.g-cow:after{background:radial-gradient(400px 160px at 85% 10%,rgba(65,190,118,.22),transparent 60%)}
+.gcard .play{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border-color:rgba(255,255,255,.18)}
+.case{background:linear-gradient(155deg,#1c2029,#11131a);border-color:rgba(255,255,255,.12)}
+.case .pr.free{background:linear-gradient(180deg,#45d58b,#239b61);color:#07160e}
+.sheet{background:rgba(8,9,13,.97)}
+.sheet .shead .x{background:#1b1e27}
+.card{background:linear-gradient(160deg,#20242e,#11131a);border-color:rgba(255,255,255,.14)}
+.up-wheel{box-shadow:inset 0 0 0 1px var(--line2),0 10px 40px rgba(0,0,0,.5)}
+.up-wheel .core{background:radial-gradient(circle at 50% 32%,#242833,#0d0f15)}
+.up-needle{background:linear-gradient(0deg,#f5b82e,#fff);box-shadow:0 0 12px rgba(245,184,46,.6)}
+.pick.sel{border-color:#f5b82e;box-shadow:0 0 0 1px #f5b82e,0 0 16px rgba(245,184,46,.24)}
+.bigbtn.cow{background:linear-gradient(180deg,#45d58b,#239b61);color:#07160e;box-shadow:0 6px 20px rgba(47,211,107,.25)}
+.diffrow button.on{border-color:transparent}
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
