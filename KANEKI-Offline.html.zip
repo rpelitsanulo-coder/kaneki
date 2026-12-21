@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>403 Access denied</title>
+    <link rel="preload" as="image" href="/_portals/assets/403-pet-denied.gif">
+    <link rel="preload" as="image" href="/_portals/assets/openai-logo.png">
+    <style>
+      /* Status-page styles from openai/openai#1560972. */
+      :root {
+        color-scheme: dark;
+        --background: #010002;
+        --foreground: #fff;
+        --secondary: #cdcdcd;
+      }
+      html, body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--background);
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        place-items: center;
+        color: var(--foreground);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .wrap {
+        display: flex;
+        box-sizing: border-box;
+        width: min(100%, 1468px);
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 20px;
+        text-align: center;
+      }
+      .art {
+        position: fixed;
+        z-index: 0;
+        bottom: 0;
+        left: 50%;
+        display: block;
+        width: min(960px, calc(100vw - 40px));
+        aspect-ratio: 3 / 2;
+        pointer-events: none;
+        transform: translateX(-50%);
+      }
+      .art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .status .art img {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+          linear-gradient(0deg, #000 0%, #000 78%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+          linear-gradient(0deg, #000 0%, #000 78%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      .content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        box-sizing: border-box;
+        width: min(762px, 100%);
+        min-height: 363px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .status .content {
+        gap: 4px;
+        text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
+        transform: translateY(-56px);
+      }
+      .title, .copy {
+        width: 100%;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .title {
+        font-size: 24px;
+        font-weight: 590;
+        letter-spacing: 0.07px;
+        line-height: 28px;
+      }
+      .copy {
+        color: var(--secondary);
+        font-size: 16px;
+        font-weight: 400;
+        letter-spacing: -0.32px;
+        line-height: 26px;
+      }
+      .logout {
+        position: fixed;
+        z-index: 2;
+        top: 24px;
+        right: 24px;
+        margin: 0;
+      }
+      .logout button, .signin {
+        border: 0;
+        padding: 8px;
+        background: transparent;
+        color: var(--secondary);
+        font: inherit;
+        font-size: 16px;
+        line-height: 20px;
+        cursor: pointer;
+      }
+      .logout button:hover, .signin:hover {
+        color: var(--foreground);
+      }
+      .logout button:focus-visible, .signin:focus-visible {
+        outline: 2px solid var(--foreground);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+      .signin { margin-top: 16px; }
+      @media (max-height: 800px) {
+        .wrap { padding: 20px; }
+        .status .art { width: min(960px, 94vw, 120vh); }
+      }
+      @media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
+        .status { overflow-x: clip; }
+        .status .art { bottom: 0; width: min(150vw, 150vh); }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 24px 18px; }
+      }
+      .brand {
+        position: fixed;
+        z-index: 2;
+        top: 20px;
+        left: 20px;
+        display: block;
+        width: 18px;
+        height: 18px;
+      }
+      .brand img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        filter: brightness(0) invert(1);
+        object-fit: contain;
+      }
+      .brand:focus-visible {
+        outline: 0;
+        box-shadow: 0 0 0 2px var(--background), 0 0 0 4px rgb(139 165 255 / 80%);
+      }
+      .text {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .access-denied .art {
+        bottom: -17px;
+        width: min(1215px, calc(100vw - 40px));
+      }
+      .access-denied .art img {
+        object-fit: cover;
+      }
+      .access-denied .content {
+        width: min(594px, 100%);
+        min-height: 214px;
+      }
+      .access-denied .text {
+        box-sizing: border-box;
+        padding-bottom: 24px;
+        justify-content: center;
+        gap: 8px;
+        text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
+      }
+      .access-denied .title {
+        text-wrap: balance;
+      }
+      @media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
+        .access-denied { overflow-x: clip; }
+        .access-denied .art { bottom: 0; width: min(150vw, 150vh); }
+      }
+    </style>
+  </head>
+  <body class="access-denied">
+    
+    <main class="wrap">
+      <a class="brand" href="https://chatgpt.com/" rel="noreferrer"><img src="/_portals/assets/openai-logo.png" alt="ChatGPT"></a>
+      <div class="content">
+        <div class="text">
+        <h1 class="title">You don’t have access to this portal</h1>
+        <p class="copy">Try another account or ask the portal owner for access</p>
+        </div>
+        
+        
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="/_portals/assets/403-pet-denied.gif" width="1536" height="1024" alt="">
+      </div>
+    </main>
+  </body>
+</html>
