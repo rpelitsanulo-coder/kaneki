@@ -1103,8 +1103,13 @@ var S={bal:1000,inv:[],stOpen:0,stUp:0,best:0,freeTs:0,uid:1000+Math.floor(Math.
   frag:{auto:true,interval:10,last:0}};
 function rndHex(n){var s="";for(var i=0;i<n;i++)s+="0123456789abcdef"[Math.floor(Math.random()*16)];return s;}
 var LS="kaneki_rubup_v2";
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
-function load(){try{var r=localStorage.getItem(LS);if(r){var o=JSON.parse(r);for(var k in o){if(typeof o[k]==="object"&&o[k]&&!Array.isArray(o[k])&&S[k]){for(var j in o[k])S[k][j]=o[k][j];}else S[k]=o[k];}}}catch(e){}} 
+var remoteReady=false,remoteSaveTimer=0;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}if(remoteReady){clearTimeout(remoteSaveTimer);remoteSaveTimer=setTimeout(pushRemoteState,500);}}
+function load(){try{var r=localStorage.getItem(LS);if(r){var o=JSON.parse(r);for(var k in o){if(typeof o[k]==="object"&&o[k]&&!Array.isArray(o[k])&&S[k]){for(var j in o[k])S[k][j]=o[k][j];}else S[k]=o[k];}}}catch(e){}}
+function telegramInitData(){return window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp.initData:"";}
+async function pushRemoteState(){var initData=telegramInitData();if(!initData||!remoteReady)return;try{await fetch("/api/state",{method:"POST",headers:{"Content-Type":"application/json","X-Telegram-Init-Data":initData},body:JSON.stringify({state:S})});}catch(e){console.warn("KANEKI cloud save failed",e);}}
+async function syncRemoteState(){var initData=telegramInitData();if(!initData)return;var hydrating=sessionStorage.getItem("kaneki_remote_hydrating")==="1";if(hydrating){sessionStorage.removeItem("kaneki_remote_hydrating");remoteReady=true;return;}try{var r=await fetch("/api/state",{headers:{"X-Telegram-Init-Data":initData}});if(!r.ok)return;var data=await r.json();if(data.state){var current=localStorage.getItem(LS)||"";var remote=JSON.stringify(data.state);if(current!==remote){sessionStorage.setItem("kaneki_remote_hydrating","1");localStorage.setItem(LS,remote);location.reload();return;}}remoteReady=true;if(!data.state)await pushRemoteState();}catch(e){console.warn("KANEKI cloud load failed",e);}}
+
 load();
 // Retain the value and unique inventory IDs of retired collectibles.
 const retired={d_blade:22,d_pals:50,d_cs:90,d_today:150,d_c5:330,d_c6:550,d_pigeon:970};
@@ -1539,6 +1544,7 @@ function setupFragTimer(){clearInterval(fragTimer);if(S.frag.auto){fragTimer=set
 /* ===== Init ===== */
 rebuildSkews();renderCases();renderBal();renderUpgrade();syncProf();renderCowHist();setupFragTimer();updateCowStartBtn();
 go("cow");
+syncRemoteState();
 setInterval(function(){function j(id,b){var e=$(id);if(e)e.textContent=b+Math.floor(Math.random()*40);}j("pl-cow",190);j("pl-case",500);j("pl-up",130);},4000);
 </script>
 </body>
