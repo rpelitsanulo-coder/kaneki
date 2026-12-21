@@ -136,13 +136,13 @@ async def lifespan(app: FastAPI):
                         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
                     )
                 """)
-            await conn.execute("""
-                        CREATE TABLE IF NOT EXISTS kaneki_settings (
-                            setting_key TEXT PRIMARY KEY,
-                            setting_value TEXT NOT NULL,
-                            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-                        )
-                    """)
+                await conn.execute("""
+                    CREATE TABLE IF NOT EXISTS kaneki_settings (
+                        setting_key TEXT PRIMARY KEY,
+                        setting_value TEXT NOT NULL,
+                        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                    )
+                """)
             log.info("KANEKI PostgreSQL state storage ready")
         except Exception:
             log.exception("PostgreSQL connection failed; local browser storage remains available")
