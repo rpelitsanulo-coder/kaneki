@@ -675,21 +675,78 @@ body:has(#topupSheet.on) .nav{display:none}
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-<style id="kaneki-polish-v1">
-:root{--bg:#08080b;--bg2:#101015;--bg3:#17171f;--bg4:#20202a;--red:#f32642;--red2:#c91430;--red-deep:#650d1c;--red-glow:rgba(243,38,66,.28);--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.13)}
-body{background:radial-gradient(ellipse at 50% -12%,rgba(243,38,66,.13),transparent 42%),var(--bg)}
-#bgfx{background:radial-gradient(ellipse at 12% 18%,rgba(243,38,66,.075),transparent 34%),radial-gradient(ellipse at 90% 75%,rgba(115,16,37,.10),transparent 38%)}
-.gcard,.case,.gift,.upcard,.cow-card{border-color:rgba(255,255,255,.09)}
-.gcard{background:linear-gradient(145deg,rgba(31,31,41,.98),rgba(14,14,19,.98));box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045)}
-.gcard:active,.topup:active,button:active{transform:scale(.985)}
-.gcard .art{filter:drop-shadow(0 8px 14px rgba(0,0,0,.32))}
-button.topup,#confirmDemo,.play,.mainbtn{box-shadow:0 8px 24px rgba(243,38,66,.18)}
-.sheet{backdrop-filter:blur(18px)}
-.shead{background:linear-gradient(180deg,rgba(24,24,32,.98),rgba(15,15,21,.96));border-bottom:1px solid var(--line)}
-.atabs button.on,[data-pay][aria-pressed=true]{background:linear-gradient(135deg,rgba(243,38,66,.22),rgba(120,12,35,.16));border-color:rgba(243,38,66,.42)}
-input,select{background:#101016;border:1px solid rgba(255,255,255,.11);border-radius:12px;color:var(--white)}
-input:focus{outline:none;border-color:rgba(243,38,66,.7);box-shadow:0 0 0 3px rgba(243,38,66,.12)}
-.note{color:#a7a7b4}
+<style id="kaneki-rubab-design-v2">
+:root{
+  --bg:#08090f;--bg2:#10121c;--bg3:#171a28;--bg4:#202438;
+  --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
+  --red:#ff2948;--red2:#d91436;--red-deep:#720e25;--red-glow:rgba(255,41,72,.32);
+  --white:#f5f6fb;--silver:#c8ccda;--muted:#858ba0;--muted2:#60677e;
+  --gold:#ffd15a;--nav-h:68px;
+}
+html{background:var(--bg)}
+body{background:radial-gradient(ellipse at 50% -14%,rgba(255,41,72,.16),transparent 43%),radial-gradient(ellipse at 100% 65%,rgba(66,35,75,.13),transparent 42%),var(--bg);color:var(--white)}
+#bgfx{background:radial-gradient(ellipse at 8% 12%,rgba(255,41,72,.09),transparent 34%),radial-gradient(ellipse at 94% 76%,rgba(83,35,90,.12),transparent 39%),linear-gradient(180deg,#090a11,#08090f)}
+#veins{opacity:.045}
+#app{max-width:500px;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 20px)}
+.top{gap:9px;padding:12px 13px;background:linear-gradient(180deg,rgba(8,9,15,.97),rgba(8,9,15,.82) 76%,transparent);backdrop-filter:blur(18px)}
+.logo{font-size:18px;letter-spacing:.7px}
+.logo .eye{background:radial-gradient(circle at 50% 50%,#05050a 0 22%,var(--red) 24% 49%,#390914 50% 100%);box-shadow:0 0 14px var(--red-glow),inset 0 0 6px #000}
+.logo i{color:var(--red)}
+.bal{background:linear-gradient(145deg,#1b2031,#111522);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 11px;box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.topup{border-radius:14px;background:linear-gradient(135deg,#ff405b,#c91034);box-shadow:0 5px 18px var(--red-glow);padding:9px 13px}
+.ava{border-radius:13px;background:linear-gradient(145deg,#292d43,#111522);border:1px solid rgba(255,255,255,.14)}
+.screen{padding-left:13px;padding-right:13px}
+.h1{font-size:25px;letter-spacing:-.45px}
+.sub{font-size:12.5px;color:#969bb0}
+.games{gap:11px}
+.games .gcard{border-radius:21px;border:1px solid rgba(255,255,255,.13);box-shadow:0 13px 28px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.08);overflow:hidden}
+.games .gcard:before{pointer-events:none}
+.games .gcard h3{font-size:20px;letter-spacing:-.35px;text-shadow:0 2px 10px #05060c}
+.games .g-up{background-image:linear-gradient(180deg,rgba(5,6,13,.04),rgba(7,8,15,.18) 42%,rgba(9,8,18,.96)),var(--gameup)}
+.games .g-cow{background-image:linear-gradient(180deg,rgba(5,6,13,.02),rgba(7,8,15,.18) 42%,rgba(9,8,18,.96)),var(--gamecow)}
+.games .g-case{background-color:#171b2b;box-shadow:0 13px 30px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08)}
+.games .g-case:before{background:linear-gradient(90deg,rgba(22,26,43,.98) 0%,rgba(22,26,43,.86) 38%,transparent 72%)}
+.ticker .w,.fair,.itemline,.betbox,.autorow,.empty{background:linear-gradient(145deg,rgba(25,29,45,.94),rgba(14,17,28,.96));border-color:var(--line2);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.fair{border-radius:17px}
+.cgrid{gap:10px}
+.cgrid .case{border-radius:17px;background:linear-gradient(150deg,#20243a,#121625);border-color:rgba(255,255,255,.12);box-shadow:0 8px 20px rgba(0,0,0,.18);padding:8px 8px 13px}
+.case .box{border-radius:13px}
+.case .pr{background:linear-gradient(135deg,#ff405b,#c91034);box-shadow:0 5px 14px var(--red-glow);border-radius:12px}
+.tag{background:rgba(8,10,18,.72);border-color:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.sheet{background:rgba(6,7,13,.94);backdrop-filter:blur(22px)}
+.sheet .shead{background:linear-gradient(180deg,rgba(22,26,42,.98),rgba(13,16,27,.96));border-bottom:1px solid var(--line);padding-top:calc(var(--safe-t) + 13px)}
+.sheet .shead .x{background:#20253a;border-color:rgba(255,255,255,.12);border-radius:12px}
+.card{background:linear-gradient(155deg,#252a40,#111522);border-color:rgba(255,255,255,.15);box-shadow:0 24px 70px rgba(0,0,0,.48)}
+.btn.keep,.bigbtn:not(.cow):not(.cash){background:linear-gradient(135deg,#ff405b,#cf1236);box-shadow:0 7px 20px var(--red-glow)}
+.btn.sell{background:#252a3e;border-color:rgba(255,255,255,.13)}
+.btn.again{background:linear-gradient(135deg,#ffe078,#e7aa29)}
+.pick{background:linear-gradient(145deg,#1c2134,#111522);border-color:var(--line2);border-radius:14px}
+.pick.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 18px var(--red-glow)}
+.up-slot{background:linear-gradient(145deg,#1d2237,#111522);border-color:rgba(255,255,255,.17);border-radius:19px}
+.up-wheel{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 12px 34px rgba(0,0,0,.4)}
+#upWheel{outline:8px solid #242a40}
+#upWheel .core{background:radial-gradient(#303650,#171c2d)}
+#upBtn{background:linear-gradient(135deg,#ff405b,#d51639);color:#fff;box-shadow:0 7px 20px var(--red-glow)}
+.bigbtn.cow{background:linear-gradient(135deg,#35d98a,#169e67);box-shadow:0 7px 20px rgba(36,202,130,.2)}
+.bigbtn.cash{background:linear-gradient(135deg,#ffe078,#e7aa29);color:#20180a;box-shadow:none}
+.diffrow button.on{background:linear-gradient(135deg,#ff405b,#cf1236);box-shadow:0 4px 13px var(--red-glow)}
+.nav{height:calc(var(--nav-h) + var(--safe-b));background:linear-gradient(180deg,rgba(20,24,39,.9),rgba(9,11,19,.99));border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(22px)}
+.nav button.on{color:#fff;text-shadow:0 0 13px var(--red-glow)}
+.nav button.on .ni{filter:drop-shadow(0 0 8px var(--red-glow))}
+.toast{background:#252a40;border-color:rgba(255,255,255,.14);box-shadow:0 12px 35px rgba(0,0,0,.45)}
+input,select{background:#111625!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:12px;color:var(--white)}
+input:focus{border-color:rgba(255,41,72,.75)!important;box-shadow:0 0 0 3px rgba(255,41,72,.13)!important}
+.atabs button.on,[data-pay][aria-pressed=true]{background:linear-gradient(135deg,rgba(255,41,72,.2),rgba(104,17,43,.2));border-color:rgba(255,41,72,.5)}
+/* Rubab-style compact game frame, branded for KANEKI */
+body.riding{background:#111522}
+.riding #app{background:#111522}
+.riding .top{background:transparent}
+.riding .top .bal,.riding .top .topup,.riding .top .ava{background:rgba(22,28,48,.72);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.riding .top .topup{background:linear-gradient(135deg,#ff405b,#cf1236);box-shadow:0 0 18px var(--red-glow)}
+.riding .nav{background:linear-gradient(20deg,#171c2d,#292f49);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.riding .nav button.on{background:linear-gradient(135deg,#7f1e39,#3a2039);border-color:rgba(255,90,120,.48)}
+@media(min-width:600px){#app{max-width:500px}.nav{max-width:500px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
