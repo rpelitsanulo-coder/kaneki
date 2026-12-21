@@ -18,7 +18,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("kaneki")
@@ -263,9 +263,15 @@ async def save_admin_ton_address(request: Request, x_telegram_init_data: str = H
 async def health():
     return {"status": "ok", "bot_configured": bool(BOT_TOKEN), "webapp_configured": bool(APP_URL)}
 
+@app.get("/kaneki-theme.css")
+async def kaneki_theme():
+    return FileResponse(Path(__file__).with_name("kaneki-theme.css"), media_type="text/css")
+
 @app.get("/")
 async def index():
-    return FileResponse(Path(__file__).with_name("index.html"))
+    html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+    html = html.replace("</head>", '<link rel="stylesheet" href="/kaneki-theme.css?v=1"></head>')
+    return HTMLResponse(html)
 
 @app.get("/favicon.ico")
 async def favicon():
