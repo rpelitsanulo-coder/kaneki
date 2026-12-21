@@ -270,7 +270,7 @@ async def kaneki_theme():
 @app.get("/")
 async def index():
     html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
-    html = html.replace("</head>", '<link rel="stylesheet" href="/kaneki-theme.css?v=1"></head>')
+    html = html.replace("</head>", '<link rel="stylesheet" href="/kaneki-theme.css?v=20261221-rubup"></head>')
 
     bonus_hub = """
     <section class="bonus-hub" aria-label="Бонусы KANEKI">
