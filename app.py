@@ -271,6 +271,30 @@ async def kaneki_theme():
 async def index():
     html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
     html = html.replace("</head>", '<link rel="stylesheet" href="/kaneki-theme.css?v=1"></head>')
+
+    bonus_hub = """
+    <section class="bonus-hub" aria-label="Бонусы KANEKI">
+      <div class="bonus-head"><div><span class="bonus-kicker">KANEKI REWARDS</span><h2>Бонусы и подарки</h2></div><span class="bonus-mark">✦</span></div>
+      <div class="bonus-grid">
+        <button class="bonus-card bonus-daily" data-go="cases" type="button">
+          <span class="bonus-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v21H8zM5 14h38v8H5zM24 14v27M24 14c-9 0-13-2-13-6 0-3 3-4 6-2 3 2 7 8 7 8Zm0 0c9 0 13-2 13-6 0-3-3-4-6-2-3 2-7 8-7 8Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="bonus-tag">КАЖДЫЙ ДЕНЬ</span><b>Подарок дня</b><small>Открой бесплатный кейс</small><span class="bonus-link">Забрать <i>↗</i></span>
+        </button>
+        <button class="bonus-card bonus-topup" id="bonusTopup" type="button">
+          <span class="bonus-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 13h32v26H8zM8 19h32M15 8h18M17 27h14M24 22v10m-5-5h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="bonus-tag">БОНУС К ДЕПОЗИТУ</span><b>Больше звёзд</b><small>Бонус зависит от суммы</small><span class="bonus-link">Пополнить <i>↗</i></span>
+        </button>
+        <button class="bonus-card bonus-inventory" data-go="prof" type="button">
+          <span class="bonus-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 29 17l13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+          <span class="bonus-tag">ТВОИ НАГРАДЫ</span><b>Коллекция</b><small>Все подарки в одном месте</small><span class="bonus-link">Открыть <i>↗</i></span>
+        </button>
+      </div>
+    </section>
+    """;
+    html = html.replace('<div class="games">', bonus_hub + '\\n    <div class="games">');
+    html = html.replace('ПОСЛЕДНИЕ ВЫИГРЫШИ', 'ПОСЛЕДНИЕ РАУНДЫ');
+    html = html.replace('<span>LIVE</span>', '<span>DEMO</span>');
+    html = html.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest("#bonusTopup")){var b=document.getElementById("topupBtn");if(b)b.click();}});</script></body>');
     return HTMLResponse(html)
 
 @app.get("/favicon.ico")
