@@ -291,7 +291,7 @@ async def index():
       </div>
     </section>
     """;
-    html = html.replace('<div class="games">', bonus_hub + '\\n    <div class="games">');
+    html = html.replace('<div class="games">', bonus_hub + '\n    <div class="games">');
     html = html.replace('ПОСЛЕДНИЕ ВЫИГРЫШИ', 'ПОСЛЕДНИЕ РАУНДЫ');
     html = html.replace('<span>LIVE</span>', '<span>DEMO</span>');
     html = html.replace('</body>', '<script>document.addEventListener("click",function(e){if(e.target.closest("#bonusTopup")){var b=document.getElementById("topupBtn");if(b)b.click();}});</script></body>');
