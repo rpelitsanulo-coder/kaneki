@@ -1,7 +1,12 @@
 import asyncio
+import hashlib
+import hmac
+import json
 import logging
 import os
 import random
+import time
+from urllib.parse import parse_qsl
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -12,13 +17,14 @@ from aiogram.types import (
     KeyboardButton, MenuButtonWebApp, Message, ReplyKeyboardMarkup,
     WebAppInfo,
 )
-from fastapi import FastAPI
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger("kaneki")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 APP_URL = (os.getenv("APP_URL", "").strip().rstrip("/") or (f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip()}" if os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip() else ""))
 OWNER_IDS = [8526756128, 5982037496]
 
@@ -87,9 +93,52 @@ async def short_reply(message: Message):
             return
         await message.reply(random.choice(SHORT_REPLIES))
 
+def telegram_user_id(init_data: str) -> int:
+    if not BOT_TOKEN or not init_data:
+        raise HTTPException(status_code=401, detail="Telegram session required")
+    try:
+        data = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
+        received_hash = data.pop("hash", "")
+        if not received_hash:
+            raise ValueError("missing hash")
+        check_string = "\n".join(f"{key}={value}" for key, value in sorted(data.items()))
+        secret = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
+        expected = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(expected, received_hash):
+            raise ValueError("invalid signature")
+        auth_date = int(data.get("auth_date", "0"))
+        now = int(time.time())
+        if auth_date > now + 60 or now - auth_date > 86400:
+            raise ValueError("expired Telegram session")
+        user = json.loads(data["user"])
+        return int(user["id"])
+    except HTTPException:
+        raise
+    except Exception as exc:
+        log.warning("Rejected Telegram Mini App session: %s", exc)
+        raise HTTPException(status_code=401, detail="Invalid or expired Telegram session") from exc
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     global bot, polling_task
+    app.state.db_pool = None
+    if DATABASE_URL:
+        try:
+            import asyncpg
+            app.state.db_pool = await asyncpg.create_pool(DATABASE_URL, min_size=1, max_size=5)
+            async with app.state.db_pool.acquire() as conn:
+                await conn.execute("""
+                    CREATE TABLE IF NOT EXISTS kaneki_game_state (
+                        telegram_user_id BIGINT PRIMARY KEY,
+                        state JSONB NOT NULL,
+                        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                    )
+                """)
+            log.info("KANEKI PostgreSQL state storage ready")
+        except Exception:
+            log.exception("PostgreSQL connection failed; local browser storage remains available")
     if BOT_TOKEN:
         bot = Bot(BOT_TOKEN)
         try:
@@ -116,8 +165,47 @@ async def lifespan(app: FastAPI):
             pass
     if bot:
         await bot.session.close()
+    if app.state.db_pool:
+        await app.state.db_pool.close()
 
 app = FastAPI(title="KANEKI Casino", lifespan=lifespan)
+
+@app.get("/api/state")
+async def get_game_state(request: Request, x_telegram_init_data: str = Header(default="")):
+    user_id = telegram_user_id(x_telegram_init_data)
+    pool = request.app.state.db_pool
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Database is not connected")
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow("SELECT state FROM kaneki_game_state WHERE telegram_user_id = $1", user_id)
+    return {"state": json.loads(row["state"]) if row else None}
+
+
+@app.post("/api/state")
+async def save_game_state(request: Request, x_telegram_init_data: str = Header(default="")):
+    user_id = telegram_user_id(x_telegram_init_data)
+    pool = request.app.state.db_pool
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Database is not connected")
+    try:
+        payload = await request.json()
+        state = payload.get("state") if isinstance(payload, dict) else None
+        if not isinstance(state, dict):
+            raise ValueError("state must be an object")
+        encoded = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
+        if len(encoded) > 1_000_000:
+            raise ValueError("state is too large")
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid game state") from exc
+    async with pool.acquire() as conn:
+        await conn.execute("""
+            INSERT INTO kaneki_game_state (telegram_user_id, state, updated_at)
+            VALUES ($1, $2::jsonb, NOW())
+            ON CONFLICT (telegram_user_id)
+            DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()
+        """, user_id, encoded)
+    return {"ok": True}
+
 
 @app.get("/health")
 async def health():
