@@ -136,6 +136,13 @@ async def lifespan(app: FastAPI):
                         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
                     )
                 """)
+            await conn.execute("""
+                        CREATE TABLE IF NOT EXISTS kaneki_settings (
+                            setting_key TEXT PRIMARY KEY,
+                            setting_value TEXT NOT NULL,
+                            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                        )
+                    """)
             log.info("KANEKI PostgreSQL state storage ready")
         except Exception:
             log.exception("PostgreSQL connection failed; local browser storage remains available")
@@ -205,6 +212,51 @@ async def save_game_state(request: Request, x_telegram_init_data: str = Header(d
             DO UPDATE SET state = EXCLUDED.state, updated_at = NOW()
         """, user_id, encoded)
     return {"ok": True}
+
+
+
+def require_owner(init_data: str) -> int:
+    user_id = telegram_user_id(init_data)
+    if user_id not in OWNER_IDS:
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return user_id
+
+
+@app.get("/api/admin/ton-wallet")
+async def get_admin_ton_address(request: Request, x_telegram_init_data: str = Header(default="")):
+    require_owner(x_telegram_init_data)
+    pool = request.app.state.db_pool
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Database is not connected")
+    async with pool.acquire() as conn:
+        value = await conn.fetchval(
+            "SELECT setting_value FROM kaneki_settings WHERE setting_key = 'public_ton_address'"
+        )
+    return {"address": value or ""}
+
+
+@app.post("/api/admin/ton-wallet")
+async def save_admin_ton_address(request: Request, x_telegram_init_data: str = Header(default="")):
+    require_owner(x_telegram_init_data)
+    pool = request.app.state.db_pool
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Database is not connected")
+    try:
+        payload = await request.json()
+        address = str(payload.get("address", "")).strip()
+        import re
+        if not re.fullmatch(r"(?:[EU]Q[A-Za-z0-9_-]{46}|0:[0-9a-fA-F]{64})", address):
+            raise ValueError("invalid TON address")
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Enter a valid public TON address") from exc
+    async with pool.acquire() as conn:
+        await conn.execute("""
+            INSERT INTO kaneki_settings (setting_key, setting_value, updated_at)
+            VALUES ('public_ton_address', $1, NOW())
+            ON CONFLICT (setting_key)
+            DO UPDATE SET setting_value = EXCLUDED.setting_value, updated_at = NOW()
+        """, address)
+    return {"ok": True, "address": address}
 
 
 @app.get("/health")
