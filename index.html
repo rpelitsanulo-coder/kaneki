@@ -775,6 +775,34 @@ button:active{filter:brightness(1.12)}
 }
 /* ===== END KANEKI VISUAL REFRESH ===== */
 
+
+/* KANEKI home: RubUP-inspired premium dark/yellow layout */
+:root{--gold:#f4c84b;--red:#f3c84a;--red2:#dba92b;--red-glow:rgba(244,200,75,.22)}
+#bgfx{background:radial-gradient(700px 360px at 80% -5%,rgba(244,200,75,.12),transparent 65%),#08090c}
+.top{background:linear-gradient(180deg,rgba(8,9,12,.98),rgba(8,9,12,.82) 76%,transparent)}
+.logo .eye{background:radial-gradient(circle at 50% 50%,#050505 0 23%,#f4c84b 24% 46%,#392800 47% 100%);box-shadow:0 0 12px rgba(244,200,75,.35),inset 0 0 6px #000}.logo i{color:#f4c84b}
+.bal{background:#17191f;border-color:rgba(255,255,255,.1)}
+.topup,.case .pr,.bigbtn:not(.cow):not(.cash),.btn.keep{background:linear-gradient(180deg,#f7d66d,#dcae37);color:#17130a;box-shadow:0 5px 16px rgba(244,200,75,.18)}
+.screen#sc-home{padding-top:7px}
+.home-hero{position:relative;min-height:210px;border-radius:22px;overflow:hidden;padding:20px 18px 15px;margin:7px 0 21px;background:linear-gradient(112deg,#20232a,#15171d 48%,#302711);border:1px solid rgba(255,255,255,.11);box-shadow:0 14px 35px rgba(0,0,0,.28)}
+.home-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,10,13,.15),transparent 72%),radial-gradient(circle at 80% 42%,rgba(245,203,83,.2),transparent 35%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:70%}.hero-kicker,.eyebrow{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#f2cc64}
+.hero-copy h1{font-size:28px;line-height:.98;letter-spacing:-.7px;font-weight:1000;margin:10px 0 8px;color:#fff}.hero-copy p{font-size:11px;line-height:1.45;color:#c0c1c6;max-width:220px}
+.hero-copy button{margin-top:13px;padding:10px 13px;border:0;border-radius:10px;background:#f2ca60;color:#17130a;font-size:11px;font-weight:900}.hero-copy button b{margin-left:10px;font-size:15px}
+.hero-art{position:absolute;right:3px;top:16px;width:43%;height:150px;display:grid;place-items:center}.hero-orbit{position:absolute;width:135px;height:135px;border:1px solid rgba(247,213,116,.35);border-radius:50%;box-shadow:0 0 45px rgba(245,203,83,.12),inset 0 0 30px rgba(245,203,83,.08)}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;inset:13px;border:1px dashed rgba(247,213,116,.22);border-radius:50%}.hero-orbit:after{inset:29px;border-style:solid}
+.hero-gift{font-size:78px;z-index:1;filter:drop-shadow(0 12px 17px rgba(0,0,0,.55));transform:rotate(-9deg)}.hero-star{position:absolute;right:12px;top:8px;color:#ffe28b;font-size:24px;text-shadow:0 0 18px #f4c84b}
+.hero-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:12px;font-size:8px;letter-spacing:1px;color:#9c9da5}.hero-foot span{display:flex;align-items:center;gap:6px}.hero-foot i,.live-dot{width:6px;height:6px;border-radius:50%;background:#56d58b;box-shadow:0 0 8px #56d58b}.hero-foot b{color:#e7d59e;font-size:8px}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 10px}.home-section-head .h1{margin:3px 0 0;font-size:22px}.section-count{font-size:10px;color:#777b86;font-weight:800;letter-spacing:1px;padding-bottom:4px}
+.ticker-head{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1.1px;font-weight:900;color:#c4c6cd;margin:13px 2px 7px}.ticker-head>span:last-child{font-size:8px;color:#67d69a;border:1px solid rgba(103,214,154,.3);border-radius:5px;padding:2px 5px;margin-left:2px}.ticker{margin:0 0 16px}.ticker .w{background:#14161c;border-color:rgba(255,255,255,.075);border-radius:12px;padding:7px 10px}.ticker .w b{color:#f4ce68}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gcard{min-height:168px;padding:15px 13px 13px;border-radius:18px;background:#17191f;border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.gcard.g-case{background:linear-gradient(145deg,#3a2b12,#17191f 68%)}.gcard.g-up{background:linear-gradient(145deg,#292a32,#17191f 70%)}.gcard.g-cow{grid-column:1/-1;min-height:125px;background:linear-gradient(110deg,#173128,#17191f 68%)}
+.gcard:after{opacity:.75}.gcard .art{font-size:72px;right:-4px;top:18px;opacity:.82;filter:drop-shadow(0 8px 15px rgba(0,0,0,.45))}.gcard.g-cow .art{font-size:80px;top:5px}
+.gcard .game-index{position:absolute;top:12px;left:13px;z-index:2;font-size:8px;letter-spacing:1px;color:rgba(255,255,255,.55);font-weight:900}.gcard .players{top:35px;left:12px;background:rgba(0,0,0,.25);border:0;font-size:9px;padding:4px 7px}
+.gcard h3{font-size:19px;margin-top:5px}.gcard p{font-size:10px;line-height:1.35;max-width:88%;color:#c2c3ca}.gcard .play{margin-top:9px;background:#f0c95f;color:#17130a;border:0;border-radius:9px;padding:8px 10px;font-size:10px}.gcard.g-cow p{max-width:65%}
+.fair{background:#15171d;border-color:rgba(255,255,255,.09);margin-top:14px}.fair .shield{background:rgba(84,190,132,.1);border-color:rgba(84,190,132,.25);color:#76d6a1}
+.nav{background:rgba(14,15,19,.96);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px)}.nav button.on{color:#f2ce6b;background:rgba(242,206,107,.09)}.nav button.on .ni{color:#f2ce6b}
+@media(max-width:370px){.home-hero{padding:17px 14px}.hero-copy h1{font-size:24px}.hero-gift{font-size:65px}.games{gap:8px}.gcard{padding:13px 10px}.gcard h3{font-size:17px}}
+
 </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -867,33 +895,15 @@ body.riding{background:#111522}
 
   <!-- HOME -->
   <section class="screen on" id="sc-home">
-    <div class="h1">Игры</div>
-    <div class="ticker"><div class="row" id="tickerRow"></div></div>
+    <div class="home-hero"><div class="hero-copy"><span class="hero-kicker">KANEKI ORIGINAL</span><h1>ИГРАЙ.<br>УЛУЧШАЙ.<br>ЗАБИРАЙ.</h1><p>Кейсы с подарками Telegram и игровые режимы — в одном месте.</p><button data-go="cases">Открыть кейсы <b>↗</b></button></div><div class="hero-art"><span class="hero-orbit"></span><span class="hero-gift">🎁</span><span class="hero-star">✦</span></div><div class="hero-foot"><span><i></i> KANEKI CASINO</span><b>3 ИГРЫ · 1 БАЛАНС</b></div></div>
+    <div class="home-section-head"><div><span class="eyebrow">ВЫБИРАЙ РЕЖИМ</span><div class="h1">Игры</div></div><span class="section-count">03 / 03</span></div>
+    <div class="ticker-head"><span class="live-dot"></span> ПОСЛЕДНИЕ ВЫИГРЫШИ <span>LIVE</span></div><div class="ticker"><div class="row" id="tickerRow"></div></div>
     <div class="games">
-      <div class="gcard g-up" data-go="upgrade">
-        <span class="art">🔺</span>
-        <div class="players"><span class="dot"></span><span id="pl-up">148</span> играют</div>
-        <h3>Апгрейд</h3><p>Прокачивай подарки в более редкие. Риск = награда.</p>
-        <span class="play">Играть ▸</span>
-      </div>
-      <div class="gcard g-case" data-go="cases">
-        <span class="art">🎁</span>
-        <div class="players"><span class="dot"></span><span id="pl-case">517</span> играют</div>
-        <h3>Кейсы</h3><p>Открывай кейсы — выбивай телеграм-подарки с Fragment.</p>
-        <span class="play">Играть ▸</span>
-      </div>
-      <div class="gcard g-cow" data-go="cow">
-        <span class="art">🐄</span>
-        <div class="players"><span class="dot"></span><span id="pl-cow">203</span> играют</div>
-        <h3>Коровка</h3><p>Шагай по люкам — множитель растёт, не попади под машину.</p>
-        <span class="play">Играть ▸</span>
-      </div>
+      <div class="gcard g-case" data-go="cases"><span class="art">🎁</span><span class="game-index">01 / GIFTS</span><div class="players"><span class="dot"></span><span id="pl-case">517</span> играют</div><h3>Кейсы</h3><p>Открывай коллекции и находи редкие Telegram-подарки.</p><span class="play">Открыть кейсы <b>↗</b></span></div>
+      <div class="gcard g-up" data-go="upgrade"><span class="art">💎</span><span class="game-index">02 / UPGRADE</span><div class="players"><span class="dot"></span><span id="pl-up">148</span> играют</div><h3>Апгрейд</h3><p>Прокачивай свой подарок и целься в более редкий.</p><span class="play">Играть <b>↗</b></span></div>
+      <div class="gcard g-cow" data-go="cow"><span class="art">🐄</span><span class="game-index">03 / ARCADE</span><div class="players"><span class="dot"></span><span id="pl-cow">203</span> играют</div><h3>Коровка</h3><p>Делай шаги, повышай множитель и забирай выигрыш вовремя.</p><span class="play">Играть <b>↗</b></span></div>
     </div>
-    <div class="fair" id="fairBtn">
-      <div class="shield">🛡️</div>
-      <div><b>Честная игра</b><span>Итог задан до ставки. Хеш сида можно проверить.</span></div>
-      <div class="go">›</div>
-    </div>
+    <div class="fair" id="fairBtn"><div class="shield">✓</div><div><b>Честная игра</b><span>Проверяй результат раунда и данные сида.</span></div><div class="go">›</div></div>
   </section>
 
   <!-- CASES -->
